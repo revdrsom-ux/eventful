@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+ticket.png
+register.json
+login.json
+login2.json
+eventee.json
+event.json
+soon.json
+pay.json
+pay2.json
+rem.json
+scan.json
