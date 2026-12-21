@@ -1,3 +1,10 @@
+/**
+ * The API description in OpenAPI 3 format.
+ * It lists every route with its method, who may use it and what it expects.
+ * Swagger UI reads it to draw the clickable page at /docs, and it is also served as
+ * plain JSON at /openapi.json. Routes marked "security: bearer" need a login token.
+ */
+
 const bearer = [{ bearerAuth: [] }];
 
 export const openapi = {

@@ -1,3 +1,11 @@
+/**
+ * Automated tests, run with: npm test
+ *  - Unit tests check the cache helper on its own.
+ *  - Integration tests send fake requests to the whole app (with Supertest) and check
+ *    the answers: the home route, the docs page, login protection and rate limit headers.
+ * None of them touch the database, so they are fast and cannot change any real data.
+ */
+
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import { app } from '../src/app.js';
