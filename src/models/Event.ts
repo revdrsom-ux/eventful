@@ -1,28 +1,34 @@
 /**
- * Ticket model: one record per ticket issued, after a successful payment
- * (or immediately for a free event).
+ * Event model: one record per event that a creator publishes.
  */
 import { Schema, model } from 'mongoose';
 
-const ticketSchema = new Schema(
+const eventSchema = new Schema(
   {
-    // The event this ticket is for, and the person who holds it.
-    event: { type: Schema.Types.ObjectId, ref: 'Event', required: true },
-    eventee: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    title: { type: String, required: true, trim: true },
+    description: { type: String, default: '' },
+    venue: { type: String, required: true, trim: true },
 
-    // The payment reference that produced this ticket (FREE-... for free events).
-    reference: { type: String, required: true },
+    // A label such as concert, theatre, sports or conference.
+    category: { type: String, default: 'general' },
 
-    // The secret text inside the QR code. unique means no two tickets share a code.
-    code: { type: String, required: true, unique: true },
+    // When the event starts (a real date and time).
+    date: { type: Date, required: true },
 
-    // null until the ticket is scanned at the gate. This is how a second scan is refused.
-    scannedAt: { type: Date, default: null },
+    // Ticket price in naira. 0 means a free event, and min stops negative prices.
+    price: { type: Number, default: 0, min: 0 },
+
+    // The most tickets that can be sold. It must be at least 1.
+    capacity: { type: Number, required: true, min: 1 },
+
+    // How many hours before the event reminders go out, for example [24, 168]
+    // means one day before and one week before.
+    reminderHours: { type: [Number], default: [24] },
+
+    // The user who created the event. ref links it to the User model.
+    creator: { type: Schema.Types.ObjectId, ref: 'User', required: true },
   },
   { timestamps: true }
 );
 
-// One person can hold only one ticket per event.
-ticketSchema.index({ event: 1, eventee: 1 }, { unique: true });
-
-export const Ticket = model('Ticket', ticketSchema);
+export const Event = model('Event', eventSchema);
