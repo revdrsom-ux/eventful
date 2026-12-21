@@ -2,8 +2,8 @@
 
 Eventful is a ticketing API for concerts, theatre, sports and cultural events. Creators publish events. Eventees buy tickets with Paystack, receive a QR code, and get reminders. Creators see analytics and payments.
 
-Live API: PASTE-YOUR-RENDER-URL-HERE
-API documentation (Swagger): PASTE-YOUR-RENDER-URL-HERE/docs
+Live API: https://eventful-api-cosf.onrender.com
+API documentation (Swagger): https://eventful-api-cosf.onrender.com/docs
 
 ## Features
 
@@ -58,4 +58,5 @@ Node.js, TypeScript, Express, MongoDB (Mongoose), JWT, bcryptjs, Paystack, qrcod
 
 - The cache is in memory, which is simple and needs no extra service. For several servers, replace it with Redis.
 - Paystack amounts are sent in kobo (naira multiplied by 100).
-- The reminder scheduler runs inside the server. On a free host that sleeps, reminders only run while the server is awake.
+- The reminder scheduler runs inside the server, so reminders only run while the server is awake.
+- The app is deployed on the free Render plan, which sleeps after 15 minutes without traffic. The first request after a pause can take up to a minute while the server wakes.
